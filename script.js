@@ -1,0 +1,97 @@
+const texts = [...document.querySelectorAll("[data-en]")].map(el => [el, el.textContent, el.dataset.en]);
+let en = false;
+const setLang = v => {
+  en = v;
+  texts.forEach(([el, ru, t]) => el.textContent = en ? t : ru);
+  document.getElementById("lang").innerHTML = en ? "<b>EN</b> / RU" : "EN / <b>RU</b>";
+  document.documentElement.lang = en ? "en" : "ru";
+  document.title = en ? "Yugor — about me" : "Yugor — обо мне";
+};
+document.getElementById("lang").onclick = () => setLang(!en);
+setLang(true);
+const clock = () => document.getElementById("time").textContent = new Date(Date.now() + 5 * 36e5).toISOString().slice(11, 16);
+clock(); setInterval(clock, 10000);
+const page = document.querySelector(".page");
+const enterButton = document.getElementById("enter");
+const closeButton = document.getElementById("close");
+const reducedMotion = matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+let curtainTimer;
+function openCurtain() {
+  clearTimeout(curtainTimer);
+
+  document.body.classList.remove(
+    "closing",
+    "clover-return"
+  );
+
+  document.body.classList.add("open");
+  page.inert = false;
+
+  if (reducedMotion.matches) return;
+
+  const cards = [
+    ...document.querySelectorAll("main section")
+  ];
+
+  const firstCard = cards[0];
+  cards.forEach((card, i) => {
+    card.animate(
+      [
+        {
+          transform: `
+            translate(
+              ${firstCard.offsetLeft - card.offsetLeft}px,
+              ${firstCard.offsetTop - card.offsetTop}px
+            )
+            rotate(${(i - 3) * 3}deg)
+          `
+        },
+        {
+          transform: getComputedStyle(card).transform
+        }
+      ],
+      {
+        duration: 900,
+        delay: 900 + i * 130,
+        easing: "cubic-bezier(.2,.9,.3,1.15)",
+        fill: "backwards"
+      }
+    );
+  });
+}
+
+function closeCurtain() {
+  document.body.classList.add("closing");
+  document.body.classList.remove("open");
+
+  page.inert = true;
+  const revealClover = () => {
+    document.body.classList.remove("closing");
+    document.body.classList.add("clover-return");
+    if (reducedMotion.matches) {
+      document.body.classList.remove("clover-return");
+      return;
+    }
+
+    const clover = enterButton.querySelector("i");
+    clover.addEventListener(
+      "animationend",
+      () => {
+        document.body.classList.remove("clover-return");
+      },
+      { once: true }
+    );
+  };
+
+  if (reducedMotion.matches) {
+    revealClover();
+  } else {
+    curtainTimer = setTimeout(revealClover, 1850);
+  }
+}
+
+enterButton.addEventListener("click", openCurtain);
+closeButton.addEventListener("click", closeCurtain);
