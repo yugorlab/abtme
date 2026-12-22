@@ -476,3 +476,144 @@ body:not(.open) .record-window {
     animation: none;
   }
 }
+
+.fortune-section {
+  grid-column: 1 / -1;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 45px 0 20px !important;
+  padding: 38px 24px !important;
+  transform: none !important;
+  text-align: center;
+  z-index: 4;
+}
+
+.fortune-section::before,
+.fortune-section::after {
+  display: none;
+}
+
+.fortune-subtitle {
+  margin: -2px 0 25px;
+  color: var(--dim);
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: .04em;
+}
+
+.die-button {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 700px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.die-stage {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.die-cube {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg) rotateY(-25deg);
+  transition: transform .45s cubic-bezier(.2,.8,.3,1);
+}
+
+.die-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  font-size: 70px;
+  line-height: 1;
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 0 4px #14121712;
+}
+
+.die-front  { transform: translateZ(48px); }
+.die-back   { transform: rotateY(180deg) translateZ(48px); }
+.die-right  { transform: rotateY(90deg) translateZ(48px); }
+.die-left   { transform: rotateY(-90deg) translateZ(48px); }
+.die-top    { transform: rotateX(90deg) translateZ(48px); }
+.die-bottom { transform: rotateX(-90deg) translateZ(48px); }
+
+.die-button:hover .die-cube {
+  transform: rotateX(-25deg) rotateY(-35deg) scale(1.07);
+}
+
+.die-button:active .die-cube {
+  transform: scale(.94);
+}
+
+.die-cube.rolling {
+  animation: dice-roll 1.15s cubic-bezier(.2,.7,.2,1);
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotateX(-20deg) rotateY(-25deg);
+  }
+  30% {
+    transform: rotateX(260deg) rotateY(240deg) scale(1.12);
+  }
+  65% {
+    transform: rotateX(650deg) rotateY(520deg) scale(1.08);
+  }
+  100% {
+    transform: rotateX(1080deg) rotateY(900deg);
+  }
+}
+
+.die-cube.face-1 { transform: rotateX(-20deg) rotateY(-25deg); }
+.die-cube.face-2 { transform: rotateX(-20deg) rotateY(155deg); }
+.die-cube.face-3 { transform: rotateX(-20deg) rotateY(-115deg); }
+.die-cube.face-4 { transform: rotateX(-20deg) rotateY(65deg); }
+.die-cube.face-5 { transform: rotateX(-110deg) rotateY(-25deg); }
+.die-cube.face-6 { transform: rotateX(70deg) rotateY(-25deg); }
+
+.fortune-result {
+  min-height: 48px;
+  max-width: 440px;
+  margin: 0 auto 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.fortune-hint {
+  margin: 0;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.die-button:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 5px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .die-cube,
+  .die-cube.rolling {
+    animation: none;
+    transition: none;
+  }
+}
