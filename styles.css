@@ -555,7 +555,7 @@ body:not(.open) .record-window {
 .die-top    { transform: rotateX(90deg) translateZ(48px); }
 .die-bottom { transform: rotateX(-90deg) translateZ(48px); }
 
-.die-button:hover .die-cube {
+.die-button:hover .die-cube:not([class*="face-"]):not(.rolling) {
   transform: rotateX(-25deg) rotateY(-35deg) scale(1.07);
 }
 
