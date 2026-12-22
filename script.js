@@ -167,7 +167,9 @@ function openCurtain() {
   if (reducedMotion.matches) return;
 
   const cards = [
-    ...document.querySelectorAll("main section")
+  ...document.querySelectorAll(
+    "main section:not(.fortune-section)")
+];
   ];
 
   const firstCard = cards[0];
@@ -195,6 +197,26 @@ function openCurtain() {
       }
     );
   });
+
+  const fortuneCard = document.querySelector(".fortune-section");
+  fortuneCard.animate(
+    [
+      {
+        opacity: 0,
+        transform: "translateY(35px) scale(.97)"
+      },
+      {
+        opacity: 1,
+        transform: "translateY(0) scale(1)"
+      }
+    ],
+    {
+      duration: 850,
+      delay: 1750,
+      easing: "cubic-bezier(.2,.8,.3,1)",
+      fill: "backwards"
+    }
+  );
 }
 
 function closeCurtain() {
