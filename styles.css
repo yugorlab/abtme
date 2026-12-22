@@ -343,13 +343,13 @@ section{margin:0;min-height:260px}
 }
 
 #music-toggle[aria-pressed="false"] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 #music-toggle[aria-pressed="true"] {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 #music-toggle:hover {
