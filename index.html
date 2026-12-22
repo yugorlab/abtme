@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yugor — about me</title>
+<meta name="claude:search" content="Yugor's personal website.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#141217;--paper:#ece9f1;--dim:#66616e;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 Georgia,serif}
+.page{position:relative;max-width:440px;margin:auto;overflow:hidden}
+h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0;text-align:center}
+.valance i{flex:1;height:50px;border-radius:0 0 50% 50%;background:var(--paper);border:1px solid var(--paper)}
+.valance i:nth-child(even){background:var(--ink)}
+.stage{position:relative;text-align:center;padding-top:44px}
+.ava{width:164px;height:164px;border-radius:50%;object-fit:cover;border:4px solid var(--paper);outline:2px dashed var(--paper);outline-offset:5px}
+h1{font-size:40px;letter-spacing:.04em;margin-top:12px}
+.harl{height:34px;background:conic-gradient(from 45deg,var(--paper) 25%,var(--ink) 0 50%,var(--paper) 0 75%,var(--ink) 0) 0 0/34px 34px}
+main{padding:26px 18px}
+section{background:var(--paper);color:var(--ink);border-radius:6px;padding:20px;margin-bottom:22px;outline:1px solid var(--paper);outline-offset:5px}
+h2{font-size:22px;margin-bottom:12px}
+h2::before,h2::after{content:"♣\FE0E";margin:0 10px;font-size:16px}
+dt{color:var(--dim);font-size:13px}
+dd{margin:0 0 10px}
+dl{margin:0}
+ul{list-style:none;margin:0;padding:0}
+li{padding:6px 0;border-bottom:1px dashed #14121755}
+li::before{content:"✦\FE0E  "}
+a{color:inherit}
+main{padding:26px 34px}
+body:not(.open){overflow:hidden}
+.open #enter{display:none}
+section{position:relative;padding:48px 30px;border-radius:18px;outline:0;margin-bottom:34px;box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--ink),0 10px 24px #000a;transform:rotate(-2.5deg)}
+section:nth-of-type(even){transform:rotate(2.5deg)}
+section::before,section::after{content:var(--r) "\A♣\FE0E";white-space:pre;position:absolute;top:14px;left:16px;text-align:center;font:700 16px/1.1 "Playfair Display",Georgia,serif}
+section::after{top:auto;left:auto;bottom:14px;right:16px;transform:rotate(180deg)}
+section:nth-of-type(1){--r:"A"}
+section:nth-of-type(2){--r:"K"}
+section:nth-of-type(3){--r:"Q"}
+section:nth-of-type(4){--r:"J"}
+section:nth-of-type(5){--r:"10"}
+section:nth-of-type(6){--r:"9"}
+@media(prefers-reduced-motion:reduce){.curtain{transition:none}}
+body{position:relative}
+.tent{position:relative;padding:calc(env(safe-area-inset-top,0px) + 50px) 0 28px}
+.valance{display:flex;position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:7;filter:drop-shadow(0 6px 6px #000b)}
+.curtain{position:absolute;top:0;bottom:0;left:0;width:51%;z-index:5;background:repeating-linear-gradient(90deg,#ece9f1 0 18px,#141217 18px 36px);clip-path:polygon(0 0,100% 0,100% 120px,100% 230px,100% 300px,100% 330px,100% 400px,100% 520px,100% 640px,100% 100%,0 100%);transition:clip-path 1.8s cubic-bezier(.7,0,.2,1)}
+.curtain.r{left:auto;right:0;transform:scaleX(-1)}
+.open .curtain{clip-path:polygon(0 0,104px 0,86px 120px,52px 230px,20px 300px,18px 330px,36px 400px,28px 520px,22px 640px,22px 100%,0 100%)}
+.rope.r{left:auto;right:0;transform:scaleX(-1)}
+.open .rope{opacity:1}
+section{margin-bottom:-6px}
+@media(prefers-reduced-motion:reduce){.curtain,.rope{transition:none}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+dd{margin:0}
+.rope{position:absolute;z-index:6;top:308px;left:0;width:30px;height:13px;border-radius:0 8px 8px 0;border:1px solid #6a6572;background:repeating-linear-gradient(55deg,#0b0a0d 0 4px,#2b2831 4px 7px);opacity:0;transition:opacity .5s 1.4s}
+.rope::after{content:"";position:absolute;right:1px;top:11px;width:11px;height:36px;border-radius:6px 6px 2px 2px;background:repeating-linear-gradient(90deg,#0b0a0d 0 2px,#2b2831 2px 3px);outline:1px solid #6a6572}
+.clubs{display:flex;gap:8px}
+.clubs a{flex:1;text-align:center;text-decoration:none;font-size:13px}
+.club{display:block;aspect-ratio:1;background:#141217;padding:0;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2727%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2754%27%20r%3D%2716%27/%3E%3Cpath%20d%3D%27M45%2060Q47%2086%2030%2099H70Q53%2086%2055%2060Z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2727%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2754%27%20r%3D%2716%27/%3E%3Cpath%20d%3D%27M45%2060Q47%2086%2030%2099H70Q53%2086%2055%2060Z%27/%3E%3C/svg%3E") center/contain no-repeat;margin-bottom:6px}
+.club img{display:block;width:100%;height:100%;object-fit:cover}
+.open .rope{opacity:1}
+.rope.r{left:auto;right:0;transform:scaleX(-1)}
+body{min-height:100vh}
+#lang{position:absolute;z-index:9;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;font:14px Georgia,serif;background:#141217;color:#ece9f1;border:1px solid #ece9f1;border-radius:20px;padding:6px 12px;cursor:pointer}
+#lang b{text-decoration:underline;text-underline-offset:3px}
+#enter{position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(3px 0 0 #ece9f1) drop-shadow(-3px 0 0 #ece9f1) drop-shadow(0 3px 0 #ece9f1) drop-shadow(0 -3px 0 #ece9f1) drop-shadow(0 8px 14px #000)}
+#enter i{display:block;width:140px;height:140px;background:#141217;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2727%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2754%27%20r%3D%2716%27/%3E%3Cpath%20d%3D%27M45%2060Q47%2086%2030%2099H70Q53%2086%2055%2060Z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2727%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2754%27%20r%3D%2716%27/%3E%3Cpath%20d%3D%27M45%2060Q47%2086%2030%2099H70Q53%2086%2055%2060Z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.valance i:nth-child(n+11){display:none}
+@media(min-width:760px){
+.page{max-width:none}
+.valance i:nth-child(n+11){display:block}
+.valance i{height:60px}
+.ava{width:210px;height:210px}
+h1{font-size:56px}
+main{max-width:1100px;margin:auto;padding:40px 100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px 14px;align-items:start}
+section{margin:0;min-height:260px}
+.curtain{background:repeating-linear-gradient(90deg,#ece9f1 0 28px,#141217 28px 56px)}
+.open .curtain{clip-path:polygon(0 0,208px 0,172px 120px,104px 230px,40px 300px,36px 330px,72px 400px,56px 520px,44px 640px,44px 100%,0 100%)}
+.rope{width:58px}
+}
+</style>
+</head>
+<body>
+<div class="valance"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="rope l"></div><div class="rope r"></div>
+<div class="curtain l"></div><div class="curtain r"></div>
+<button id="lang" aria-label="Language"><b>EN</b> / RU</button>
+<button id="enter" aria-label="Open the curtain"><i></i></button>
+<div class="page" inert>
+<header class="tent">
+<div class="stage">
+<img class="ava" src="avatar.jpg" alt="Avatar">
+<h1>Yugor</h1>
+<div data-en="step right up!">заходите в шатёр!</div>
+</div>
+</header>
+<div class="harl"></div>
+<main>
+<section><h2 data-en="Hi!">Привет!</h2>
+<dl><dt data-en="name">имя</dt><dd>Yugor</dd><dt data-en="pronouns">местоимения</dt><dd>…</dd><dt data-en="age">возраст</dt><dd>…</dd><dt data-en="birthday">ДР</dt><dd>…</dd><dt data-en="time">время</dt><dd>UTC+5 · <span id="time"></span></dd><dt data-en="I do">занимаюсь</dt><dd data-en="translating, drawing">перевожу, рисую</dd><dt data-en="in life">по жизни</dt><dd>…</dd></dl></section>
+<section><h2 data-en="I like">Нравится</h2><ul><li data-en="coming soon">скоро впишу</li></ul></section>
+<section><h2 data-en="I don’t like">Не нравится</h2><ul><li data-en="coming soon">скоро впишу</li></ul></section>
+<section><h2 data-en="Fandoms">Фандомы</h2><ul><li>Honkai: Star Rail</li></ul></section>
+<section><h2 data-en="Music">Музыка</h2><ul><li data-en="coming soon">скоро впишу</li></ul></section>
+<section><h2 data-en="My sites">Мои сайты</h2><div class="clubs"><a href="https://yugorfolio.pages.dev/" target="_blank" rel="noopener"><span class="club"><img src="preview-portfolio.jpg" alt=""></span><span data-en="Портфолио">Portfolio</span></a><a href="https://dottore-archive.pages.dev/" target="_blank" rel="noopener"><span class="club"><img src="preview-dottore.jpg" alt=""></span><span data-en="Dottore Archive">Dottore Archive</span></a></div></section>
+</main>
+<div class="harl"></div>
+</div>
+<script>
+const texts = [...document.querySelectorAll("[data-en]")].map(el => [el, el.textContent, el.dataset.en]);
+let en = false;
+const setLang = v => {
+  en = v;
+  texts.forEach(([el, ru, t]) => el.textContent = en ? t : ru);
+  document.getElementById("lang").innerHTML = en ? "<b>EN</b> / RU" : "EN / <b>RU</b>";
+  document.documentElement.lang = en ? "en" : "ru";
+  document.title = en ? "Yugor — about me" : "Yugor — обо мне";
+};
+document.getElementById("lang").onclick = () => setLang(!en);
+setLang(true);
+const clock = () => document.getElementById("time").textContent = new Date(Date.now() + 5 * 36e5).toISOString().slice(11, 16);
+clock(); setInterval(clock, 10000);
+document.getElementById("enter").onclick = () => {
+  document.body.classList.add("open");
+  document.querySelector(".page").inert = false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cards = [...document.querySelectorAll("main section")], a = cards[0];
+  cards.forEach((c, i) => c.animate([
+    { transform: `translate(${a.offsetLeft - c.offsetLeft}px, ${a.offsetTop - c.offsetTop}px) rotate(${(i - 3) * 3}deg)` },
+    { transform: getComputedStyle(c).transform }
+  ], { duration: 900, delay: 900 + i * 130, easing: "cubic-bezier(.2,.9,.3,1.15)", fill: "backwards" }));
+};
+</script>
+</body>
+</html>
