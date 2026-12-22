@@ -24,35 +24,20 @@ music.volume = 0;
 music.loop = true;
 
 function updateMusicButton(playing) {
-  musicToggle.setAttribute(
-    "aria-pressed",
-    String(playing)
-  );
-
+  musicToggle.setAttribute("aria-pressed", String(playing));
   musicToggle.setAttribute(
     "aria-label",
     playing ? "Turn music off" : "Turn music on"
   );
 
-  document.body.classList.toggle(
-    "music-playing",
-    playing
-  );
+  document.body.classList.toggle("music-playing", playing);
 }
 
-function fadeMusic(targetVolume, duration, pauseAfter = false) {
+function fadeMusic(targetVolume, duration, onComplete) {
   clearInterval(musicFadeTimer);
 
   const startVolume = music.volume;
   const startTime = Date.now();
-
-  if (targetVolume > 0) {
-    music.play().then(() => {
-      updateMusicButton(true);
-    }).catch(() => {
-      updateMusicButton(false);
-    });
-  }
 
   musicFadeTimer = setInterval(() => {
     const progress = Math.min(
@@ -61,39 +46,41 @@ function fadeMusic(targetVolume, duration, pauseAfter = false) {
     );
 
     music.volume =
-      startVolume +
-      (targetVolume - startVolume) * progress;
+      startVolume + (targetVolume - startVolume) * progress;
 
     if (progress >= 1) {
       clearInterval(musicFadeTimer);
+      musicFadeTimer = null;
 
-      if (pauseAfter) {
-        music.pause();
-        music.currentTime = 0;
-        updateMusicButton(false);
-      }
+      if (onComplete) onComplete();
     }
   }, 40);
 }
 
-function startMusic() {
-  if (!music.paused) {
-    fadeMusic(0.35, 1200);
-    return;
-  }
+async function startMusic() {
+  try {
+    music.volume = 0;
+    await music.play();
 
-  music.volume = 0;
-
-  music.play().then(() => {
     updateMusicButton(true);
     fadeMusic(0.35, 1600);
-  }).catch(() => {
+  } catch (error) {
+    console.error("Music playback failed:", error);
     updateMusicButton(false);
-  });
+  }
 }
 
 function stopMusic() {
-  fadeMusic(0, 700, true);
+  if (music.paused) {
+    updateMusicButton(false);
+    return;
+  }
+
+  fadeMusic(0, 700, () => {
+    music.pause();
+    music.currentTime = 0;
+    updateMusicButton(false);
+  });
 }
 
 musicToggle.addEventListener("click", () => {
