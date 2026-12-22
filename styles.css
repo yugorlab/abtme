@@ -477,6 +477,54 @@ body:not(.open) .record-window {
   }
 }
 
+#music-toggle,
+.record-window {
+  transition:
+    opacity .65s ease,
+    transform .65s cubic-bezier(.2,.8,.3,1),
+    visibility 0s linear .65s;
+}
+
+body:not(.open) #music-toggle {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.85);
+  transition:
+    opacity .65s ease,
+    transform .65s ease,
+    visibility 0s linear .65s;
+}
+
+body.open #music-toggle {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity .65s ease .35s,
+    transform .65s cubic-bezier(.2,.8,.3,1) .35s,
+    visibility 0s;
+}
+
+body:not(.open) .record-window {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 22px);
+  transition:
+    opacity .8s ease,
+    transform .8s ease,
+    visibility 0s linear .8s;
+}
+
+body.open .record-window {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity .8s ease .15s,
+    transform .8s cubic-bezier(.2,.8,.3,1) .15s,
+    visibility 0s;
+}
+
 .fortune-section {
   grid-column: 1 / -1;
   width: 100% !important;
