@@ -318,3 +318,161 @@ section{margin:0;min-height:260px}
     z-index: 1;
   }
 }
+
+#music-toggle {
+  position: fixed;
+  z-index: 20;
+  right: clamp(22px, 5vw, 60px);
+  bottom: 112px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background .35s ease,
+    color .35s ease,
+    transform .3s ease,
+    opacity .4s ease;
+}
+
+#music-toggle[aria-pressed="false"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#music-toggle[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#music-toggle:hover {
+  transform: scale(1.1);
+}
+
+#music-toggle:active {
+  transform: scale(.92);
+}
+
+.record-window {
+  position: fixed;
+  z-index: 5;
+
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 240px;
+  height: 120px;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.record-disc {
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  left: 10px;
+  bottom: -110px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #171717 0 10%,
+      transparent 10.5% 12%,
+      #303030 12.5% 13%,
+      transparent 13.5% 20%,
+      #252525 20.5% 21%,
+      transparent 21.5% 35%,
+      #333 35.5% 36%,
+      transparent 36.5% 48%,
+      #292929 48.5% 49%,
+      transparent 49.5% 62%,
+      #383838 62.5% 63%,
+      transparent 63.5% 100%
+    ),
+    repeating-radial-gradient(
+      circle,
+      #252525 0 2px,
+      #171717 3px 5px
+    );
+
+  box-shadow:
+    0 -5px 18px rgba(0, 0, 0, .25),
+    inset 0 0 0 2px #444;
+}
+
+.record-label {
+  position: absolute;
+
+  width: 48px;
+  height: 48px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  border: 2px solid #777;
+
+  background: #dedbd4;
+  color: #171717;
+
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body.music-playing .record-disc {
+  animation: vinyl-spin 12s linear infinite;
+}
+
+.record-disc {
+  transition: filter .4s ease;
+}
+
+body.music-playing .record-disc {
+  filter: brightness(1.12);
+}
+
+body:not(.open) #music-toggle,
+body:not(.open) .record-window {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #music-toggle,
+  .record-disc {
+    transition: none;
+  }
+
+  body.music-playing .record-disc {
+    animation: none;
+  }
+}
