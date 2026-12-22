@@ -169,7 +169,6 @@ function openCurtain() {
   const cards = [
   ...document.querySelectorAll(
     "main section:not(.fortune-section)")
-];
   ];
 
   const firstCard = cards[0];
