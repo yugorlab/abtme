@@ -91,6 +91,62 @@ musicToggle.addEventListener("click", () => {
   }
 });
 
+const fortuneDie = document.getElementById("fortune-die");
+const dieCube = fortuneDie.querySelector(".die-cube");
+const fortuneResult = document.getElementById("fortune-result");
+
+const fortunes = {
+  ru: [
+    "Сегодня удача проходит мимо. Не торопи её.",
+    "Маленькая радость найдёт тебя неожиданно.",
+    "Неожиданная встреча может изменить твой день.",
+    "Сегодня риск окажется на твоей стороне.",
+    "Кажется, фортуна тебе улыбается. Не упусти момент.",
+    "Звёзды сошлись. Сегодня твой день!"
+  ],
+  en: [
+    "Luck passes by today. Don't chase it.",
+    "A little joy will find you when you least expect it.",
+    "An unexpected meeting may change your day.",
+    "Today, fortune may favor the brave.",
+    "Fortune seems to be smiling at you. Don't miss your chance.",
+    "The stars have aligned. Today is your day!"
+  ]
+};
+
+let rolling = false;
+
+fortuneDie.addEventListener("click", () => {
+  if (rolling) return;
+
+  rolling = true;
+
+  const result = Math.floor(Math.random() * 6) + 1;
+
+  dieCube.className = "die-cube rolling";
+
+  fortuneResult.textContent = en
+    ? "The die is deciding your fate..."
+    : "Кубик решает твою судьбу...";
+
+  const finishRoll = () => {
+    dieCube.className = `die-cube face-${result}`;
+
+    fortuneResult.textContent =
+      fortunes[en ? "en" : "ru"][result - 1];
+
+    rolling = false;
+  };
+
+  if (reducedMotion.matches) {
+    finishRoll();
+  } else {
+    dieCube.addEventListener("animationend", finishRoll, {
+      once: true
+    });
+  }
+});
+
 const reducedMotion = matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
