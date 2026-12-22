@@ -69,9 +69,11 @@ body{min-height:100vh}
 #enter i{display:block;width:140px;height:140px;background:#141217;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2727%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2754%27%20r%3D%2716%27/%3E%3Cpath%20d%3D%27M45%2060Q47%2086%2030%2099H70Q53%2086%2055%2060Z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2727%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2754%27%20r%3D%2716%27/%3E%3Cpath%20d%3D%27M45%2060Q47%2086%2030%2099H70Q53%2086%2055%2060Z%27/%3E%3C/svg%3E") center/contain no-repeat}
 .valance i:nth-child(n+11){display:none}
 
+/* === CLOVER ANIMATIONS === */
+
 @keyframes clover-wiggle {
   0%, 8%, 100% {
-    transform: rotate(0deg);
+    transform: rotate(0);
   }
   2% {
     transform: rotate(-5deg);
@@ -83,37 +85,104 @@ body{min-height:100vh}
     transform: rotate(-2deg);
   }
 }
-#enter i {
-  animation: clover-wiggle 4.2s ease-in-out infinite;
-  transform-origin: center;
-}
 
 @keyframes clover-exit {
   0% {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: scale(1) rotate(0);
     filter: blur(0);
   }
   35% {
     opacity: 1;
-    transform: scale(1.12) rotate(-12deg);
+    transform: scale(1.1) rotate(-10deg);
   }
-  65% {
-    opacity: .7;
-    transform: scale(.75) rotate(18deg);
-    filter: blur(1px);
+  70% {
+    opacity: .5;
+    transform: scale(.8) rotate(25deg);
+    filter: blur(3px);
   }
   100% {
     opacity: 0;
-    transform: scale(0) rotate(180deg);
-    filter: blur(8px);
+    transform: scale(.2) rotate(90deg);
+    filter: blur(10px);
     visibility: hidden;
   }
 }
 
+@keyframes clover-enter {
+  0% {
+    opacity: 0;
+    transform: scale(.25) rotate(-90deg);
+    filter: blur(10px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12) rotate(8deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+
+/* Default state */
+
+#enter {
+  transform: translate(-50%, -50%);
+}
+
+#enter i {
+  animation: clover-wiggle 4.2s ease-in-out infinite;
+  transform-origin: center;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Opening */
+
 body.open #enter {
-  animation: clover-exit .7s cubic-bezier(.4, 0, .2, 1) forwards;
   pointer-events: none;
+}
+
+body.open #enter i {
+  animation: clover-exit .75s ease-in forwards;
+}
+
+/* Closing: keep clover hidden */
+
+body.closing #enter i {
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Reveal clover after curtain closes */
+
+body.clover-return #enter i {
+  animation: clover-enter .7s cubic-bezier(.2,.8,.3,1.2) forwards;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  #enter i {
+    animation: none;
+  }
+
+  body.open #enter i {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  body.clover-return #enter i {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
 }
 
 /* === CURTAIN CLOSE BUTTON === */
@@ -206,38 +275,6 @@ body.open #close {
 
 /* === CLOVER FADE OUT === */
 
-@keyframes clover-exit {
-  0% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-    filter: blur(0);
-  }
-
-  30% {
-    opacity: 1;
-    transform: scale(1.08) rotate(-10deg);
-  }
-
-  65% {
-    opacity: .5;
-    transform: scale(.8) rotate(25deg);
-    filter: blur(3px);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(.25) rotate(90deg);
-    filter: blur(10px);
-    visibility: hidden;
-  }
-}
-
-body.open #enter {
-  display: block;
-  animation: clover-exit .75s ease-in forwards;
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   body.open #enter {
     animation: none;
@@ -249,14 +286,6 @@ body.open #enter {
 /* === ACCESSIBILITY === */
 
 @media (prefers-reduced-motion: reduce) {
-  #enter i {
-    animation: none;
-  }
-
-  body.open #enter {
-    animation: none;
-    visibility: hidden;
-  }
 
   .curtain,
   .rope,
@@ -383,20 +412,29 @@ clock(); setInterval(clock, 10000);
 const page = document.querySelector(".page");
 const enterButton = document.getElementById("enter");
 const closeButton = document.getElementById("close");
-
 const reducedMotion = matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
+let curtainTimer;
 function openCurtain() {
+  clearTimeout(curtainTimer);
+
+  document.body.classList.remove(
+    "closing",
+    "clover-return"
+  );
+
   document.body.classList.add("open");
   page.inert = false;
 
   if (reducedMotion.matches) return;
 
-  const cards = [...document.querySelectorAll("main section")];
-  const firstCard = cards[0];
+  const cards = [
+    ...document.querySelectorAll("main section")
+  ];
 
+  const firstCard = cards[0];
   cards.forEach((card, i) => {
     card.animate(
       [
@@ -424,19 +462,37 @@ function openCurtain() {
 }
 
 function closeCurtain() {
+  document.body.classList.add("closing");
   document.body.classList.remove("open");
+
   page.inert = true;
+  const revealClover = () => {
+    document.body.classList.remove("closing");
+    document.body.classList.add("clover-return");
+    if (reducedMotion.matches) {
+      document.body.classList.remove("clover-return");
+      return;
+    }
 
-  // Return the entrance to its original state.
-  enterButton.style.animation = "none";
+    const clover = enterButton.querySelector("i");
+    clover.addEventListener(
+      "animationend",
+      () => {
+        document.body.classList.remove("clover-return");
+      },
+      { once: true }
+    );
+  };
 
-  // Restart the clover animation.
-  void enterButton.offsetWidth;
-
-  enterButton.style.animation = "";
+  if (reducedMotion.matches) {
+    revealClover();
+  } else {
+    curtainTimer = setTimeout(revealClover, 1850);
+  }
 }
 
 enterButton.addEventListener("click", openCurtain);
-closeButton.addEventListener("click", closeCurtain);t</script>
+closeButton.addEventListener("click", closeCurtain);
+</script>
 </body>
 </html>
