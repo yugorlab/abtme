@@ -725,7 +725,9 @@ body.open .record-window {
 
 .name-emblem h1 img {
   display: block;
-  width: 54%;
+  width: 48%;
+  max-height: 54px;
+  object-fit: contain;
   margin: 0 auto;
 }
 
@@ -779,6 +781,12 @@ body.open .record-window {
   .name-emblem h1 {
     font-size: 54px;
   }
+
+  .name-emblem h1 img {
+  width: 52%;
+  max-height: 68px;
+  }
+ 
 }
 
 /* Balloon animations */
