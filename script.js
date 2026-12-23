@@ -24,16 +24,18 @@ async function setLang(next) {
     return;
   }
   lang = next;
+  localStorage.setItem("site-language", lang);
   document.querySelectorAll("[data-i18n]").forEach(translate);
   document.querySelectorAll("[data-i18n-label]").forEach(el => translateAttr(el, "aria-label", el.dataset.i18nLabel));
   document.querySelectorAll("[data-i18n-alt]").forEach(el => translateAttr(el, "alt", el.dataset.i18nAlt));
+  document.querySelectorAll("[data-i18n-title]").forEach(el => translateAttr(el, "title", el.dataset.i18nTitle));
   document.getElementById("lang").innerHTML = lang === "en" ? "<b>EN</b> / RU" : "EN / <b>RU</b>";
   document.documentElement.lang = lang;
   document.title = t("title");
 }
 
 document.getElementById("lang").onclick = () => setLang(lang === "en" ? "ru" : "en");
-setLang("en");
+setLang(localStorage.getItem("site-language") || "en");
 const clock = () => document.getElementById("time").textContent = new Date(Date.now() + 5 * 36e5).toISOString().slice(11, 16);
 clock(); setInterval(clock, 10000);
 const page = document.querySelector(".page");
