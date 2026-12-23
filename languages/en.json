@@ -1,8 +1,10 @@
 {
   "title": "Yugor | It's about me!",
   "close": "Close the Tent",
-  "welcome": "step right up!",
-  "hi": "Hi!",
+  "nickname": "Yugor",
+  "nickname_upper": "YUGOR",
+  "welcome": "Step right up!",
+  "hi": "Greetings!",
   "name": "name",
   "pronouns": "pronouns",
   "age": "age",
