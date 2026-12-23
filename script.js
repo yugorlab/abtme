@@ -1,14 +1,39 @@
-const texts = [...document.querySelectorAll("[data-en]")].map(el => [el, el.textContent, el.dataset.en]);
-let en = false;
-const setLang = v => {
-  en = v;
-  texts.forEach(([el, ru, t]) => el.textContent = en ? t : ru);
-  document.getElementById("lang").innerHTML = en ? "<b>EN</b> / RU" : "EN / <b>RU</b>";
-  document.documentElement.lang = en ? "en" : "ru";
-  document.title = en ? "Yugor — about me" : "Yugor — обо мне";
-};
-document.getElementById("lang").onclick = () => setLang(!en);
-setLang(true);
+let lang = "en";
+const dicts = {};
+const t = key => key.split(".").reduce((node, part) => node?.[part], dicts[lang]);
+
+function translateAttr(el, attr, key) {
+  const value = t(key);
+  if (value !== undefined) el.setAttribute(attr, value);
+}
+
+function translate(el) {
+  const value = t(el.dataset.i18n);
+  if (value !== undefined) el.textContent = value;
+}
+
+async function setLang(next) {
+  try {
+    if (!dicts[next]) {
+      const response = await fetch(`languages/${next}.json`);
+      if (!response.ok) throw new Error(response.status);
+      dicts[next] = await response.json();
+    }
+  } catch (error) {
+    console.error("Language file failed:", error);
+    return;
+  }
+  lang = next;
+  document.querySelectorAll("[data-i18n]").forEach(translate);
+  document.querySelectorAll("[data-i18n-label]").forEach(el => translateAttr(el, "aria-label", el.dataset.i18nLabel));
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => translateAttr(el, "alt", el.dataset.i18nAlt));
+  document.getElementById("lang").innerHTML = lang === "en" ? "<b>EN</b> / RU" : "EN / <b>RU</b>";
+  document.documentElement.lang = lang;
+  document.title = t("title");
+}
+
+document.getElementById("lang").onclick = () => setLang(lang === "en" ? "ru" : "en");
+setLang("en");
 const clock = () => document.getElementById("time").textContent = new Date(Date.now() + 5 * 36e5).toISOString().slice(11, 16);
 clock(); setInterval(clock, 10000);
 const page = document.querySelector(".page");
@@ -25,10 +50,8 @@ music.loop = true;
 
 function updateMusicButton(playing) {
   musicToggle.setAttribute("aria-pressed", String(playing));
-  musicToggle.setAttribute(
-    "aria-label",
-    playing ? "Turn music off" : "Turn music on"
-  );
+  musicToggle.dataset.i18nLabel = playing ? "music_off" : "music_on";
+  translateAttr(musicToggle, "aria-label", musicToggle.dataset.i18nLabel);
 
   document.body.classList.toggle("music-playing", playing);
 }
@@ -95,24 +118,10 @@ const fortuneDie = document.getElementById("fortune-die");
 const dieCube = fortuneDie.querySelector(".die-cube");
 const fortuneResult = document.getElementById("fortune-result");
 
-const fortunes = {
-  ru: [
-    "Сегодня удача проходит мимо. Не торопи её.",
-    "Маленькая радость найдёт тебя неожиданно.",
-    "Неожиданная встреча может изменить твой день.",
-    "Сегодня риск окажется на твоей стороне.",
-    "Кажется, фортуна тебе улыбается. Не упусти момент.",
-    "Звёзды сошлись. Сегодня твой день!"
-  ],
-  en: [
-    "Luck passes by today. Don't chase it.",
-    "A little joy will find you when you least expect it.",
-    "An unexpected meeting may change your day.",
-    "Today, fortune may favor the brave.",
-    "Fortune seems to be smiling at you. Don't miss your chance.",
-    "The stars have aligned. Today is your day!"
-  ]
-};
+function showFortune(key) {
+  fortuneResult.dataset.i18n = key;
+  translate(fortuneResult);
+}
 
 let rolling = false;
 
@@ -125,15 +134,12 @@ fortuneDie.addEventListener("click", () => {
 
   dieCube.className = "die-cube rolling";
 
-  fortuneResult.textContent = en
-    ? "The die is deciding your fate..."
-    : "Кубик решает твою судьбу...";
+  showFortune("fortune_rolling");
 
   const finishRoll = () => {
     dieCube.className = `die-cube face-${result}`;
 
-    fortuneResult.textContent =
-      fortunes[en ? "en" : "ru"][result - 1];
+    showFortune(`fortunes.${result - 1}`);
 
     rolling = false;
   };
