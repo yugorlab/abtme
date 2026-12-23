@@ -715,12 +715,45 @@ body.open .record-window {
   width: 100%;
   margin: 0;
   padding: 0 40px;
+
   color: var(--ink);
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 34px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: .07em;
+  letter-spacing: .09em;
   text-align: center;
-  text-shadow: 0 1px 0 #ffffff55;
+
+  -webkit-text-stroke: .35px #aaa5b1;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 2px 0 #aaa5b1,
+    0 3px 4px #14121735;
+}
+
+/* Nickname ornaments */
+.name-emblem h1::before,
+.name-emblem h1::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  color: #aaa5b1;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1;
+
+  text-shadow: 0 1px 1px #ffffff;
+}
+
+.name-emblem h1::before {
+  content: "✧";
+  left: 8%;
+}
+
+.name-emblem h1::after {
+  content: "✧";
+  right: 8%;
 }
 
 @media (min-width: 760px) {
