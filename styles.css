@@ -726,7 +726,7 @@ body.open .record-window {
 .name-emblem h1 img {
   display: block;
   position: relative;
-  top: 8px;
+  top: 6px;
   width: 48%;
   max-height: 54px;
   object-fit: contain;
