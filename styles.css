@@ -723,6 +723,12 @@ body.open .record-window {
   text-align: center;
 }
 
+.name-emblem h1 img {
+  display: block;
+  width: 54%;
+  margin: 0 auto;
+}
+
 /* Вензель вокруг имени */
 .name-swirl {
   position: absolute;
