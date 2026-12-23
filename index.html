@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yugor — about me</title>
+<title>Yugor | It's about me!</title>
 <meta name="claude:search" content="Yugor's personal website.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -12,40 +12,38 @@
 <div class="valance"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="rope l"></div><div class="rope r"></div>
 <div class="curtain l"></div><div class="curtain r"></div>
-<button id="lang" aria-label="Language"><b>EN</b> / RU</button>
-<button id="enter" aria-label="Open the curtain"><i></i></button>
+<button id="lang" aria-label="Language" data-i18n-label="lang_label"><b>EN</b> / RU</button>
+<button id="enter" aria-label="Open the curtain" data-i18n-label="open"><i></i></button>
 <button id="close" type="button">
-  <span data-en="Close the Tent">Закрыть шатёр</span>
+  <span data-i18n="close">Close the Tent</span>
 </button>
 <div class="page" inert>
 <header class="tent">
 <div class="stage">
-<img class="ava" src="avatar.jpg" alt="Avatar">
+<img class="ava" src="avatar.jpg" alt="Avatar" data-i18n-alt="avatar">
 <h1>YUGOR</h1>
-<div data-en="step right up!">заходите в шатёр!</div>
+<div data-i18n="welcome">step right up!</div>
 </div>
 </header>
 <div class="harl"></div>
 <main>
-<section><h2 data-en="Hi!">Привет!</h2>
-<dl><dt data-en="name">имя</dt><dd>Yugor</dd><dt data-en="pronouns">местоимения</dt><dd>…</dd><dt data-en="age">возраст</dt><dd>…</dd><dt data-en="birthday">ДР</dt><dd>…</dd><dt data-en="time">время</dt><dd>UTC+5 · <span id="time"></span></dd><dt data-en="I do">занимаюсь</dt><dd data-en="translating, drawing">перевожу, рисую</dd><dt data-en="in life">по жизни</dt><dd>…</dd></dl></section>
-<section><h2 data-en="I like">Нравится</h2><ul><li data-en="coming soon">скоро впишу</li></ul></section>
-<section><h2 data-en="I don’t like">Не нравится</h2><ul><li data-en="coming soon">скоро впишу</li></ul></section>
-<section><h2 data-en="Fandoms">Фандомы</h2><ul><li>Honkai: Star Rail</li></ul></section>
-<section><h2 data-en="Music">Музыка</h2><ul><li data-en="coming soon">скоро впишу</li></ul></section>
-<section><h2 data-en="My sites">Мои сайты</h2><div class="clubs"><a href="https://yugorfolio.pages.dev/" target="_blank" rel="noopener"><span class="club"><img src="preview-portfolio.jpg" alt=""></span><span data-en="Портфолио">Portfolio</span></a><a href="https://dottore-archive.pages.dev/" target="_blank" rel="noopener"><span class="club"><img src="preview-dottore.jpg" alt=""></span><span data-en="Dottore Archive">Dottore Archive</span></a></div></section>
+<section><h2 data-i18n="hi">Hi!</h2>
+<dl><dt data-i18n="name">name</dt><dd>Yugor</dd><dt data-i18n="pronouns">pronouns</dt><dd data-i18n="pronouns_value">…</dd><dt data-i18n="age">age</dt><dd data-i18n="age_value">…</dd><dt data-i18n="birthday">birthday</dt><dd data-i18n="birthday_value">…</dd><dt data-i18n="time">time</dt><dd>UTC+5 · <span id="time"></span></dd><dt data-i18n="occupation">I do</dt><dd data-i18n="occupation_value">translating, drawing</dd><dt data-i18n="life">in life</dt><dd data-i18n="life_value">…</dd></dl></section>
+<section><h2 data-i18n="likes">I like</h2><ul><li data-i18n="likes_list">coming soon</li></ul></section>
+<section><h2 data-i18n="dislikes">I don’t like</h2><ul><li data-i18n="dislikes_list">coming soon</li></ul></section>
+<section><h2 data-i18n="fandoms">Fandoms</h2><ul><li data-i18n="fandoms_list">Honkai: Star Rail</li></ul></section>
+<section><h2 data-i18n="music">Music</h2><ul><li data-i18n="music_list">coming soon</li></ul></section>
+<section><h2 data-i18n="sites">My sites</h2><div class="clubs"><a href="https://yugorfolio.pages.dev/" target="_blank" rel="noopener"><span class="club"><img src="preview-portfolio.jpg" alt=""></span><span data-i18n="portfolio">Portfolio</span></a><a href="https://dottore-archive.pages.dev/" target="_blank" rel="noopener"><span class="club"><img src="preview-dottore.jpg" alt=""></span><span>Dottore Archive</span></a></div></section>
 
 <section class="fortune-section">
-  <h2 data-en="The Fortune Die">Кубик судьбы</h2>
+  <h2 data-i18n="fortune_title">The Fortune Die</h2>
 
   <p class="fortune-subtitle"
-     data-en="The fortune is never certain">
-    Предсказание никогда не бывает достоверным
-  </p>
+     data-i18n="fortune_subtitle">The fortune is never certain</p>
 
   <button id="fortune-die" class="die-button"
           type="button"
-          aria-label="Roll the fortune die">
+          aria-label="Roll the fortune die" data-i18n-label="die_label">
     <span class="die-stage">
       <span class="die-cube">
         <span class="die-face die-front">⚀︎</span>
@@ -60,14 +58,10 @@
 
   <p id="fortune-result" class="fortune-result"
      aria-live="polite"
-     data-en="Give the die a little push...">
-    Брось кубик и узнай, что приготовила фортуна...
-  </p>
+     data-i18n="fortune_prompt">Give the die a little push...</p>
 
   <p class="fortune-hint"
-     data-en="Click the die to roll again">
-    Нажми на кубик, чтобы бросить ещё раз
-  </p>
+     data-i18n="fortune_hint">Click the die to roll again</p>
 </section>
 </main>
 <div class="harl"></div>
@@ -90,12 +84,12 @@
 <button
   id="music-toggle"
   type="button"
-  aria-label="Turn music on"
+  aria-label="Turn music on" data-i18n-label="music_on"
   aria-pressed="false"
   title="The Last Waltz"
 >
   ♣
 </button>
-<script src="script.js?v=2" defer></script>
+<script src="script.js?v=3" defer></script>
 </body>
 </html>
