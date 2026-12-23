@@ -692,7 +692,7 @@ body.open .record-window {
   width: min(100%, 360px);
   height: 108px;
   margin-top: -55px;
-  margin-bottom: -12px;
+  margin-bottom: 2px;
   display: grid;
   place-items: center;
 }
@@ -714,46 +714,53 @@ body.open .record-window {
   transform: translate(-50%, -50%);
   width: 100%;
   margin: 0;
-  padding: 0 40px;
-
   color: var(--ink);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 34px;
-  font-weight: 700;
+  font-family: "Yeseva One", "Playfair Display", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: .09em;
+  letter-spacing: .05em;
   text-align: center;
-
-  -webkit-text-stroke: .35px #aaa5b1;
-  text-shadow:
-    0 1px 0 #ffffff,
-    0 2px 0 #aaa5b1,
-    0 3px 4px #14121735;
 }
 
-/* Nickname ornaments */
-.name-emblem h1::before,
-.name-emblem h1::after {
+/* Вензель вокруг имени */
+.name-swirl {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-
-  color: #aaa5b1;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  line-height: 1;
-
-  text-shadow: 0 1px 1px #ffffff;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
 }
-
-.name-emblem h1::before {
-  content: "✧";
-  left: 8%;
+.name-swirl path {
+  fill: #ece9f1;
+  stroke: #141217;
+  stroke-width: 1;
+  stroke-linejoin: round;
 }
-
-.name-emblem h1::after {
-  content: "✧";
-  right: 8%;
+.orbit {
+  transform-origin: 50% 50%;
+  animation: orbit-tilt 6s ease-in-out infinite;
+}
+.orbit.low { animation-delay: -3s; }
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.star.s2 { animation-delay: -.8s; }
+.star.s3 { animation-delay: -1.6s; }
+@keyframes orbit-tilt {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(.55) rotate(0); }
+  50% { transform: scale(1.15) rotate(20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .star { animation: none; }
 }
 
 @media (min-width: 760px) {
@@ -764,7 +771,7 @@ body.open .record-window {
   }
 
   .name-emblem h1 {
-    font-size: 48px;
+    font-size: 54px;
   }
 }
 
