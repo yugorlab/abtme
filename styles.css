@@ -680,8 +680,8 @@ body.open .record-window {
 }
 
 .ava {
-  width: 180px;
-  height: 180px;
+  width: 200px;
+  height: 200px;
   position: relative;
   z-index: 1;
 }
