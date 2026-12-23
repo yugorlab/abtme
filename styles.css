@@ -264,7 +264,7 @@ body.open #close {
 .page{max-width:none}
 .valance i:nth-child(n+11){display:block}
 .valance i{height:60px}
-.ava{width:230px;height:230px}
+.ava{width:250px;height:250px}
 h1{font-size:56px}
 main{max-width:1100px;margin:auto;padding:40px 100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px 14px;align-items:start}
 section{margin:0;min-height:260px}
@@ -680,8 +680,8 @@ body.open .record-window {
 }
 
 .ava {
-  width: 230px;
-  height: 230px;
+  width: 200px;
+  height: 200px;
   position: relative;
   z-index: 1;
 }
