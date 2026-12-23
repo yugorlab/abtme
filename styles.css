@@ -729,7 +729,7 @@ body.open .record-window {
   max-height: 54px;
   object-fit: contain;
   margin: 0 auto;
-  transform: translateY(4px);
+  transform: translateY(10px);
 }
 
 /* Вензель вокруг имени */
