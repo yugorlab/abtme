@@ -734,3 +734,45 @@ body.open .record-window {
     font-size: 48px;
   }
 }
+
+/* Balloon animations */
+.balloon {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.balloon-left {
+  animation: balloon-sway-left 4.8s ease-in-out infinite;
+}
+
+.balloon-right {
+  animation: balloon-sway-right 5.7s ease-in-out infinite;
+  animation-delay: -1.6s;
+}
+
+@keyframes balloon-sway-left {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes balloon-sway-right {
+  0%, 100% {
+    transform: rotate(3deg);
+  }
+
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon-left,
+  .balloon-right {
+    animation: none;
+  }
+}
