@@ -199,6 +199,13 @@ body.open #close {
     column-gap: 0;
     row-gap: 28px;
     padding: 55px 80px;
+    .ava {
+      width: 230px;
+      height: 230px;
+    }
+    .name-emblem {
+      margin-top: -58px;
+    }
   }
 
   main section {
@@ -673,6 +680,8 @@ body.open .record-window {
 }
 
 .ava {
+  width: 180px;
+  height: 180px;
   position: relative;
   z-index: 1;
 }
@@ -682,7 +691,7 @@ body.open .record-window {
   z-index: 2;
   width: min(100%, 360px);
   height: 108px;
-  margin-top: -38px;
+  margin-top: -48px;
   margin-bottom: -12px;
   display: grid;
   place-items: center;
