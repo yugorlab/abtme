@@ -268,18 +268,3 @@ function closeCurtain() {
 
 enterButton.addEventListener("click", openCurtain);
 closeButton.addEventListener("click", closeCurtain);
-
-function repaintCurtains() {
-  const curtains = document.querySelectorAll(".curtain");
-  curtains.forEach(c => c.style.display = "none");
-  requestAnimationFrame(() => requestAnimationFrame(() =>
-    curtains.forEach(c => c.style.display = "")));
-}
-let lastWidth = innerWidth;
-addEventListener("resize", () => {
-  if (innerWidth === lastWidth) return;
-  lastWidth = innerWidth;
-  setTimeout(repaintCurtains, 250);
-});
-document.querySelectorAll(".curtain").forEach(c =>
-  c.addEventListener("transitionend", repaintCurtains));
