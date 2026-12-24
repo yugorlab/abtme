@@ -832,3 +832,18 @@ body.open .record-window {
     animation: none;
   }
 }
+
+.chibi-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; }
+.chibi { position: absolute; top: 0; left: -140px; width: 100px; }
+.chibi img { display: block; width: 100%; animation: sway 2s ease-in-out infinite alternate; }
+.open .chibi { animation: fly 30s linear 3s infinite; }
+
+@keyframes fly {
+  0% { left: -100px; top: 100%; }
+  35%, 36% { left: 100%; top: -160px; }
+  37%, 50% { left: 100%; top: 100%; }
+  85% { left: -100px; top: -160px; }
+  86%, 100% { left: -100px; top: 100%; }
+}
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .chibi { display: none; } }
