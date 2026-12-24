@@ -25,7 +25,7 @@ main{padding:26px 34px}
 body:not(.open){overflow:hidden}
 section{position:relative;padding:48px 30px;border-radius:18px;outline:0;margin-bottom:34px;box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--ink),0 10px 24px #000a;transform:rotate(-2.5deg)}
 section:nth-of-type(even){transform:rotate(2.5deg)}
-section::before,section::after{content:var(--r);padding-bottom:17px;background:var(--club) bottom center/14px 14px no-repeat;position:absolute;top:14px;left:16px;text-align:center;font:700 16px/1.1 "Playfair Display",Georgia,serif}
+section::before,section::after { content: var(--r); position: absolute; top: 14px; left: 16px; width: 32px; height: 34px; display: grid; place-items: start center; background: var(--club) center bottom / 14px 14px no-repeat; text-align: center; font: 700 16px/1.1 "Playfair Display", Georgia, serif;}
 section::after{top:auto;left:auto;bottom:14px;right:16px;transform:rotate(180deg)}
 section:nth-of-type(1){--r:"A"}
 section:nth-of-type(2){--r:"K"}
