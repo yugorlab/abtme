@@ -9,7 +9,17 @@ function translateAttr(el, attr, key) {
 
 function translate(el) {
   const value = t(el.dataset.i18n);
-  if (value !== undefined) el.textContent = value;
+  if (value === undefined) return;
+  if (!Array.isArray(value)) {
+    el.textContent = value;
+    return;
+  }
+  // список: каждая строка из JSON — отдельный пункт
+  el.replaceChildren(...value.map(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    return li;
+  }));
 }
 
 async function setLang(next) {
