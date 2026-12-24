@@ -32,11 +32,15 @@
     "The stars have aligned. Today is your day!"
   ],
   "fortune_rolling": "The die is deciding your fate...",
-  "pronouns_value": "…",
-  "age_value": "…",
-  "birthday_value": "…",
+  "pronouns_value": "he / him",
+  "age_value": "21",
+  "birthday_value": "21.04",
   "life_value": "…",
-  "likes_list": "coming soon",
+  "likes_list": [
+    "Lycorises, cactus, clover",
+    "Circus, anime, games",
+    "Colors? Green, blue, purple, black and white!"
+  ],
   "dislikes_list": "coming soon",
   "music_list": "coming soon",
   "fandoms_list": "Honkai: Star Rail",
