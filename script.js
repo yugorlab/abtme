@@ -2,6 +2,45 @@ let lang = "en";
 const dicts = {};
 const t = key => key.split(".").reduce((node, part) => node?.[part], dicts[lang]);
 
+const masonryMain = document.querySelector("main");
+
+function layoutCards() {
+  const cards = [
+    ...masonryMain.querySelectorAll("section")
+  ];
+
+  if (!matchMedia("(min-width: 900px)").matches) {
+    cards.forEach(card => {
+      card.style.gridRowEnd = "";
+    });
+    return;
+  }
+
+  const styles = getComputedStyle(masonryMain);
+  const rowHeight = parseFloat(styles.gridAutoRows);
+  const rowGap = parseFloat(styles.rowGap);
+
+  cards.forEach(card => {
+    const height = card.offsetHeight;
+
+    const span = Math.ceil(
+      (height + rowGap) / (rowHeight + rowGap)
+    );
+
+    card.style.gridRowEnd = `span ${span}`;
+  });
+}
+
+const masonryObserver = new ResizeObserver(() => {
+  layoutCards();
+});
+
+masonryMain.querySelectorAll("section").forEach(card => {
+  masonryObserver.observe(card);
+});
+
+window.addEventListener("resize", layoutCards);
+
 function translateAttr(el, attr, key) {
   const value = t(key);
   if (value !== undefined) el.setAttribute(attr, value);
@@ -41,6 +80,7 @@ async function setLang(next) {
   document.getElementById("lang").innerHTML = lang === "en" ? "<b>EN</b> / RU" : "EN / <b>RU</b>";
   document.documentElement.lang = lang;
   document.title = t("title");
+  requestAnimationFrame(layoutCards);
 }
 
 document.getElementById("lang").onclick = () => setLang(lang === "en" ? "ru" : "en");
