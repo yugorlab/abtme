@@ -38,7 +38,8 @@ body{position:relative}
 .tent{position:relative;padding:calc(env(safe-area-inset-top,0px) + 50px) 0 28px}
 .valance{display:flex;position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:7;filter:drop-shadow(0 6px 6px #000b)}
 .curtain{position:absolute;top:0;bottom:0;left:0;width:51%;z-index:5;background:repeating-linear-gradient(90deg,#ece9f1 0 18px,#141217 18px 36px);clip-path:polygon(0 0,100% 0,100% 120px,100% 230px,100% 300px,100% 330px,100% 400px,100% 520px,100% 640px,100% 100%,0 100%);transition:clip-path 1.8s cubic-bezier(.7,0,.2,1)}
-.curtain.r{left:auto;right:0;transform:scaleX(-1)}
+.curtain{will-change:clip-path;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.curtain.r{left:auto;right:0;transform:scaleX(-1)translateZ(0);}
 .open .curtain{clip-path:polygon(0 0,104px 0,86px 120px,52px 230px,20px 300px,18px 330px,36px 400px,28px 520px,22px 640px,22px 100%,0 100%)}
 .rope.r{left:auto;right:0;transform:scaleX(-1)}
 .open .rope{opacity:1}
