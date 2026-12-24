@@ -36,10 +36,28 @@
   "age_value": "21",
   "birthday_value": "21.04",
   "life_value": "…",
-  "likes_list": "Ликорисы, кактус, клевер. Цирк, аниме, игры. Цвета? Зелёный, голубой и синий, фиолетовый, чёрный и белый!",
-  "dislikes_list": "Громкий шум, просыпаться по утрам, транспорт.",
-  "music_list": "скоро впишу",
-  "fandoms_list": "Honkai: Star Rail",
+  "likes_list": [
+    "Ликорисы, кактус, клевер",
+    "Цирк, аниме, игры",
+    "Цвета: зелёный, голубой и синий, фиолетовый, чёрный и белый!"
+  ],
+  "dislikes_list": [
+    "Громкий шум",
+    "Просыпаться по утрам",
+    "Транспорт"
+  ],
+  "music_list": [
+    "скоро впишу"
+  ],
+  "fandoms_list": [
+    "Honkai: Star Rail",
+    "Genshin Impact",
+    "The Amazing Digital Circus",
+    "Jujutsu Kaisen",
+    "Link Click",
+    "The Freak Circus",
+    "Kingdom of Marionettes"
+  ],
   "lang_label": "Язык",
   "open": "Открыть занавес",
   "die_label": "Бросить кубик судьбы",
