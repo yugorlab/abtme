@@ -36,14 +36,10 @@
   "age_value": "21",
   "birthday_value": "21.04",
   "life_value": "…",
-  "likes_list": [
-    "Lycorises, cactus, clover",
-    "Circus, anime, games",
-    "Colors? Green, blue, purple, black and white!"
-  ],
-  "dislikes_list": "coming soon",
+  "likes_list": "Lycorises, cactus, clover. Circus theme, anime, games. Colors? Green, blue, purple, black and white!",
+  "dislikes_list": "Loud noises, waking up in the morning, transport.",
   "music_list": "coming soon",
-  "fandoms_list": "Honkai: Star Rail",
+  "fand oms_list": "Honkai: Star Rail",
   "lang_label": "Language",
   "open": "Open the curtain",
   "die_label": "Roll the fortune die",
