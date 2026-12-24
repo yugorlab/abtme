@@ -833,7 +833,7 @@ body.open .record-window {
   }
 }
 
-.chibi-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; }
+.chibi-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 7; }
 .chibi { position: absolute; top: 0; left: -140px; width: 100px; }
 .chibi img { display: block; width: 100%; animation: sway 2s ease-in-out infinite alternate; }
 .open .chibi { animation: fly 30s linear 3s infinite; }
