@@ -376,8 +376,8 @@ section{margin:0;min-height:260px}
   left: 50%;
   transform: translateX(-50%);
 
-  width: 240px;
-  height: 120px;
+  width: 280px;
+  height: 150px;
 
   overflow: hidden;
   pointer-events: none;
@@ -389,7 +389,7 @@ section{margin:0;min-height:260px}
   width: 220px;
   height: 220px;
 
-  left: 10px;
+  left: 30px;
   bottom: -110px;
 
   border-radius: 50%;
@@ -854,4 +854,4 @@ body.open .record-window {
 
 .club img { filter: grayscale(1); }
 
-.left-mask { display: block; width: 120px; margin: 40px 40px 120px auto; }
+.left-mask { display: block; width: 70px; margin: 40px 40px 120px auto; }
