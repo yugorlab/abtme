@@ -36,7 +36,11 @@
   "age_value": "…",
   "birthday_value": "…",
   "life_value": "…",
-  "likes_list": "скоро впишу",
+  "likes_list": [
+    "Ликорисы, кактус, клевер",
+    "Цирк, аниме, игры",
+    "Цвета? Зелёный, голубой и синий, фиолетовый, чёрный и белый!"
+  ],
   "dislikes_list": "скоро впишу",
   "music_list": "скоро впишу",
   "fandoms_list": "Honkai: Star Rail",
