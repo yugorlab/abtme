@@ -12,20 +12,20 @@ h1{font-size:40px;letter-spacing:.04em;margin-top:12px}
 main{padding:26px 18px}
 section{background:var(--paper);color:var(--ink);border-radius:6px;padding:20px;margin-bottom:22px;outline:1px solid var(--paper);outline-offset:5px}
 h2{font-size:22px;margin-bottom:12px}
-h2::before,h2::after{content:"♣\FE0E";margin:0 10px;font-size:16px}
+:root{--club:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27%23141217%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2727%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2774%27%20cy%3D%2760%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2754%27%20r%3D%2716%27/%3E%3Cpath%20d%3D%27M45%2060Q47%2086%2030%2099H70Q53%2086%2055%2060Z%27/%3E%3C/svg%3E")}
+h2::before,h2::after{content:"";display:inline-block;width:14px;height:14px;margin:0 10px;background:currentColor;-webkit-mask:var(--club) center/contain no-repeat;mask:var(--club) center/contain no-repeat}
 dt{color:var(--dim);font-size:13px}
 dd{margin:0 0 10px}
 dl{margin:0}
 ul{list-style:none;margin:0;padding:0}
 li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed #14121755}
-/* звёздочка */
 li::before{content:"";flex:none;width:12px;height:12px;margin-top:.35em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23141217' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
 a{color:inherit}
 main{padding:26px 34px}
 body:not(.open){overflow:hidden}
 section{position:relative;padding:48px 30px;border-radius:18px;outline:0;margin-bottom:34px;box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--ink),0 10px 24px #000a;transform:rotate(-2.5deg)}
 section:nth-of-type(even){transform:rotate(2.5deg)}
-section::before,section::after{content:var(--r) "\A♣\FE0E";white-space:pre;position:absolute;top:14px;left:16px;text-align:center;font:700 16px/1.1 "Playfair Display",Georgia,serif}
+section::before,section::after{content:var(--r);padding-bottom:17px;background:var(--club) bottom center/14px 14px no-repeat;position:absolute;top:14px;left:16px;text-align:center;font:700 16px/1.1 "Playfair Display",Georgia,serif}
 section::after{top:auto;left:auto;bottom:14px;right:16px;transform:rotate(180deg)}
 section:nth-of-type(1){--r:"A"}
 section:nth-of-type(2){--r:"K"}
@@ -848,3 +848,6 @@ body.open .record-window {
 }
 @keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 @media (prefers-reduced-motion: reduce) { .chibi { display: none; } }
+
+.club-icon { width: 1em; height: 1em; fill: currentColor; vertical-align: middle; }
+.die-face svg { width: 100%; height: 100%; fill: var(--ink); }
